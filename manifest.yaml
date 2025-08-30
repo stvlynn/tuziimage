@@ -1,24 +1,39 @@
 version: 0.0.1
 type: plugin
-author: jingfelix
-name: dify-plugin-pdm-template
+author: tuzicc
+name: tuziimage
 label:
-  en_US: dify-plugin-pdm-template
-  ja_JP: dify-plugin-pdm-template
-  zh_Hans: dify-plugin-pdm-template
-  pt_BR: dify-plugin-pdm-template
+  en_US: Tuzi Image
+  ja_JP: Tuzi Image
+  zh_Hans: 兔子生图
+  pt_BR: Tuzi Image
+  zh_Hant: 兔子生圖
 description:
-  en_US: A Dify plugin template with pdm
-  ja_JP: A Dify plugin template with pdm
-  zh_Hans: A Dify plugin template with pdm
-  pt_BR: A Dify plugin template with pdm
+  en_US: Generate images using Tuzi Gemini API with multi-image input support
+  ja_JP: Tuzi Gemini APIを使用して画像を生成、マルチ画像入力をサポート
+  zh_Hans: 使用兔子Gemini API生成图像，支持多图输入
+  pt_BR: Gerar imagens usando a API Tuzi Gemini com suporte a entrada de múltiplas imagens
+  zh_Hant: 使用兔子Gemini API生成圖像，支援多圖輸入
 icon: icon.svg
 resource:
   memory: 268435456
-  permission: {}
+  permission:
+    tool:
+      enabled: true
+    model:
+      enabled: true
+      llm: true
+      text_embedding: false
+      rerank: false
+      tts: false
+      speech2text: false
+      moderation: false
+    storage:
+      enabled: true
+      size: 1048576
 plugins:
   tools:
-    - provider/dify-plugin-pdm-template.yaml
+    - provider/tuziimage.yaml
 meta:
   version: 0.0.1
   arch:

@@ -1,0 +1,88 @@
+identity:
+  author: tuzicc
+  name: tuziimage
+  label:
+    en_US: Tuzi Image
+    zh_Hans: 兔子生图
+    pt_BR: Tuzi Image
+    ja_JP: Tuzi Image
+    zh_Hant: 兔子生圖
+  description:
+    en_US: Generate images using Tuzi Gemini API with multi-image input support
+    zh_Hans: 使用兔子Gemini API生成图像，支持多图输入
+    pt_BR: Gerar imagens usando a API Tuzi Gemini com suporte a entrada de múltiplas imagens
+    ja_JP: Tuzi Gemini APIを使用して画像を生成、マルチ画像入力をサポート
+    zh_Hant: 使用兔子Gemini API生成圖像，支援多圖輸入
+  icon: icon.svg
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: API Key
+      zh_Hans: API密钥
+      pt_BR: Chave da API
+      ja_JP: APIキー
+      zh_Hant: API密鑰
+    placeholder:
+      en_US: Please input your Tuzi API key
+      zh_Hans: 请输入您的兔子API密钥
+      pt_BR: Por favor, insira sua chave da API Tuzi
+      ja_JP: Tuzi APIキーを入力してください
+      zh_Hant: 請輸入您的兔子API密鑰
+    help:
+      en_US: Get your API key from Tuzi platform
+      zh_Hans: 从兔子平台获取您的API密钥
+      pt_BR: Obtenha sua chave da API na plataforma Tuzi
+      ja_JP: TuziプラットフォームからAPIキーを取得してください
+      zh_Hant: 請從兔子平台取得您的API密鑰
+    url: https://api.tu-zi.com
+  base_url:
+    type: text-input
+    required: false
+    default: https://api.tu-zi.com/v1
+    label:
+      en_US: Base URL
+      zh_Hans: 基础URL
+      pt_BR: URL Base
+      ja_JP: ベースURL
+      zh_Hant: 基礎URL
+    placeholder:
+      en_US: https://api.tu-zi.com/v1
+      zh_Hans: https://api.tu-zi.com/v1
+      pt_BR: https://api.tu-zi.com/v1
+      ja_JP: https://api.tu-zi.com/v1
+      zh_Hant: https://api.tu-zi.com/v1
+    help:
+      en_US: The base URL for Tuzi API
+      zh_Hans: 兔子API的基础URL
+      pt_BR: A URL base para a API Tuzi
+      ja_JP: Tuzi APIのベースURL
+      zh_Hant: 兔子API的基礎URL
+  model_name:
+    type: text-input
+    required: false
+    default: gemini-2.5-flash-image
+    label:
+      en_US: Model Name
+      zh_Hans: 模型名称
+      pt_BR: Nome do Modelo
+      ja_JP: モデル名
+      zh_Hant: 模型名稱
+    placeholder:
+      en_US: gemini-2.5-flash-image
+      zh_Hans: gemini-2.5-flash-image
+      pt_BR: gemini-2.5-flash-image
+      ja_JP: gemini-2.5-flash-image
+      zh_Hant: gemini-2.5-flash-image
+    help:
+      en_US: The model name to use for image generation
+      zh_Hans: 用于图像生成的模型名称
+      pt_BR: O nome do modelo a ser usado para geração de imagens
+      ja_JP: 画像生成に使用するモデル名
+      zh_Hant: 用於圖像生成的模型名稱
+tools:
+  - tools/image_generation.yaml
+extra:
+  python:
+    source: provider/tuziimage.py

@@ -1,0 +1,95 @@
+identity:
+  name: image_generation
+  author: tuzicc
+  label:
+    en_US: Image Generation
+    zh_Hans: 图像生成
+    pt_BR: Geração de Imagem
+    ja_JP: 画像生成
+    zh_Hant: 圖像生成
+description:
+  human:
+    en_US: Generate images using Tuzi Gemini API with support for multi-image input and text prompts
+    zh_Hans: 使用兔子Gemini API生成图像，支持多图输入和文本提示
+    pt_BR: Gerar imagens usando a API Tuzi Gemini com suporte para entrada de múltiplas imagens e prompts de texto
+    ja_JP: Tuzi Gemini APIを使用して画像を生成、マルチ画像入力とテキストプロンプトをサポート
+    zh_Hant: 使用兔子Gemini API生成圖像，支援多圖輸入和文字提示
+  llm: Generate images using Tuzi Gemini API. Supports text prompts and optional input images for image-to-image generation. Returns generated images and text content in base64 format and URLs.
+parameters:
+  - name: prompt
+    type: string
+    required: true
+    label:
+      en_US: Text Prompt
+      zh_Hans: 文本提示词
+      pt_BR: Prompt de Texto
+      ja_JP: テキストプロンプト
+      zh_Hant: 文字提示詞
+    human_description:
+      en_US: The text prompt describing the image you want to generate
+      zh_Hans: 描述您想要生成的图像的文本提示词
+      pt_BR: O prompt de texto descrevendo a imagem que você deseja gerar
+      ja_JP: 生成したい画像を説明するテキストプロンプト
+      zh_Hant: 描述您想要生成的圖像的文字提示詞
+    llm_description: The text prompt that describes what kind of image to generate. Be specific about the desired style, composition, colors, and other visual elements.
+    form: llm
+  - name: input_images
+    type: files
+    required: false
+    label:
+      en_US: Input Images
+      zh_Hans: 输入图像
+      pt_BR: Imagens de Entrada
+      ja_JP: 入力画像
+      zh_Hant: 輸入圖像
+    human_description:
+      en_US: Optional input images for image-to-image generation or as reference
+      zh_Hans: 可选的输入图像，用于图生图或作为参考
+      pt_BR: Imagens de entrada opcionais para geração de imagem para imagem ou como referência
+      ja_JP: 画像から画像への生成または参考として使用するオプションの入力画像
+      zh_Hant: 可選的輸入圖像，用於圖生圖或作為參考
+    llm_description: Optional input images that can be used as reference or for image-to-image generation. The system will process these images along with the text prompt.
+    form: form
+  - name: max_retries
+    type: number
+    required: false
+    default: 3
+    min: 1
+    max: 10
+    label:
+      en_US: Max Retries
+      zh_Hans: 最大重试次数
+      pt_BR: Máximo de Tentativas
+      ja_JP: 最大リトライ数
+      zh_Hant: 最大重試次數
+    human_description:
+      en_US: Maximum number of retry attempts if the API call fails
+      zh_Hans: 如果API调用失败时的最大重试次数
+      pt_BR: Número máximo de tentativas de repetição se a chamada da API falhar
+      ja_JP: API呼び出しが失敗した場合の最大リトライ回数
+      zh_Hant: 如果API呼叫失敗時的最大重試次數
+    llm_description: Maximum number of retry attempts if the API call fails due to quota limits or timeouts. Default is 3.
+    form: form
+  - name: timeout
+    type: number
+    required: false
+    default: 120
+    min: 30
+    max: 300
+    label:
+      en_US: Timeout (seconds)
+      zh_Hans: 超时时间（秒）
+      pt_BR: Timeout (segundos)
+      ja_JP: タイムアウト（秒）
+      zh_Hant: 超時時間（秒）
+    human_description:
+      en_US: API request timeout in seconds
+      zh_Hans: API请求超时时间（秒）
+      pt_BR: Timeout da solicitação da API em segundos
+      ja_JP: APIリクエストのタイムアウト（秒）
+      zh_Hant: API請求超時時間（秒）
+    llm_description: Timeout for API requests in seconds. Image generation may take longer, so default is 120 seconds.
+    form: form
+extra:
+  python:
+    source: tools/image_generation.py
